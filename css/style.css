@@ -1,3 +1,4 @@
+/* Theme tokens and shared defaults: keep the requested palette and page-wide values in one place. */
 :root {
   color-scheme: light;
   --navy: #194a7a;
@@ -14,12 +15,14 @@
   --content-width: 1120px;
 }
 
+/* Reset browser defaults so spacing and sizing behave consistently across browsers. */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Base document styles: set readable typography, smooth in-page links, and visible keyboard focus. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
@@ -72,6 +75,7 @@ img {
   max-width: 100%;
 }
 
+/* Shared layout helpers: keep each section aligned to the same centered content width. */
 .container {
   width: min(var(--content-width), calc(100% - 48px));
   margin-inline: auto;
@@ -94,6 +98,7 @@ img {
   transform: translateY(0);
 }
 
+/* Header and navigation: desktop navigation uses one row; the compact menu is defined at the phone breakpoint. */
 .site-header {
   position: sticky;
   z-index: 10;
@@ -122,6 +127,7 @@ img {
   white-space: nowrap;
 }
 
+/* Brand mark: render initials inside a reusable badge in the header and footer. */
 .brand-mark {
   display: grid;
   width: 35px;
@@ -133,6 +139,9 @@ img {
   font-size: 0.72rem;
   letter-spacing: 0.02em;
 }
+
+
+
 
 .site-nav {
   display: flex;
@@ -167,6 +176,7 @@ img {
   display: none;
 }
 
+/* Hero: introduce the portfolio and pair the copy with a project snapshot on wide screens. */
 .hero {
   position: relative;
   overflow: hidden;
@@ -253,6 +263,7 @@ img {
   margin-top: 33px;
 }
 
+/* Shared action styles: reuse consistent sizing, focus, and hover behavior for buttons and links. */
 .button {
   display: inline-flex;
   min-height: 48px;
@@ -342,6 +353,7 @@ img {
   font-weight: 650;
 }
 
+/* Project snapshot: arrange compact project details as rows inside the hero card. */
 .work-card {
   overflow: hidden;
   border: 1px solid rgba(209, 219, 228, 0.25);
@@ -494,6 +506,7 @@ img {
   font-size: 1rem;
 }
 
+/* Shared section spacing and About layout: use a two-column profile on wide screens. */
 .section {
   padding: 105px 0;
 }
@@ -561,6 +574,7 @@ img {
   color: var(--accent-dark);
 }
 
+/* Skills: line up category labels and let the technology tags wrap naturally. */
 .skills-section {
   background: var(--wash);
 }
@@ -624,6 +638,7 @@ img {
   font-weight: 650;
 }
 
+/* Projects: cards use a flexible content column so tags and live-site links stay near each card's bottom. */
 .projects-section {
   background: #ffffff;
 }
@@ -754,6 +769,21 @@ img {
   font-weight: 700;
 }
 
+/* Live-site links are visibly underlined so they remain recognizable as links without hover. */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-link:hover {
+  color: var(--accent-dark);
+}
+
+/* Education callout: keep the degree and year together in a contrasting panel. */
 .education-section {
   padding: 0 0 105px;
   background: #ffffff;
@@ -808,6 +838,7 @@ img {
   font-weight: 650;
 }
 
+/* Gallery: CSS Grid creates the photo collage; images fill their frames without distortion. */
 .gallery-section {
   background: var(--wash);
 }
@@ -867,6 +898,7 @@ img {
   line-height: 1.4;
 }
 
+/* Contact: pair direct contact links with a clearly labeled email-draft form. */
 .contact-section {
   padding: 96px 0;
   background: var(--navy);
@@ -997,6 +1029,7 @@ img {
   display: none !important;
 }
 
+/* Footer and utility control: keep the page credit visible and position the return-to-top button. */
 .site-footer {
   background: #194a7a;
   color: #a3b7ca;
@@ -1051,6 +1084,7 @@ img {
   background: #194a7a;
 }
 
+/* Tablet and small-laptop adjustments: tighten the hero and reduce the project grid to two columns. */
 @media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 0.82fr);
@@ -1079,7 +1113,8 @@ img {
   }
 }
 
-@media (max-width: 700px) {
+/* Phone and compact-tablet layout: collapse navigation and stack the main content. */
+@media (max-width: 760px) {
   html {
     scroll-padding-top: 72px;
   }
@@ -1294,6 +1329,19 @@ img {
   }
 }
 
+/* Tablet project grid: use the available width for two cards per row, with one full-width final card. */
+@media (min-width: 601px) and (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card:last-child {
+    grid-column: span 2;
+    min-height: 340px;
+  }
+}
+
+/* Narrow phones: reduce gutters, headings, and card spacing for screens around 390px and below. */
 @media (max-width: 390px) {
   .container {
     width: calc(100% - 30px);
@@ -1343,6 +1391,7 @@ img {
 
 }
 
+/* Honor the visitor's system setting by removing smooth scrolling and most transitions. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
