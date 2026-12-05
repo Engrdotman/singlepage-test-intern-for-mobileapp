@@ -334,6 +334,20 @@ img {
   gap: 3px;
 }
 
+/* for hero animation */
+.hero-copy{ animation: fadeInUp 1s ease forwards; } 
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-facts dt,
 .hero-facts dd {
   margin: 0;
