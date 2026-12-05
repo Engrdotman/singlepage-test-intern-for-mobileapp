@@ -47,7 +47,7 @@ The reset applies `box-sizing: border-box` and removes default margins and paddi
 
 ### Navigation and hero
 
-Flexbox aligns the header items and navigation links in one row. The hero uses CSS Grid for its two main columns. `clamp()` scales the main heading between readable minimum and maximum sizes. The project snapshot uses nested Grid rows to align its small status icons and text.
+Flexbox aligns the header items and navigation links in one row. The hero uses CSS Grid for its two main columns. `clamp()` scales the main heading between readable minimum and maximum sizes. The project snapshot uses nested Grid rows to align its small status icons and text. Main sections fade and rise into view as they enter the viewport; the hero snapshot also lifts on hover and responds to a touch press.
 
 ### About and skills
 
@@ -85,6 +85,10 @@ The script selects the menu button and navigation once at startup. When the butt
 ### Back-to-top button
 
 The scroll handler shows the button after the page has moved down 500 pixels. It is registered as a passive listener so the browser does not have to wait for the handler before scrolling. Clicking the button scrolls to the top. `matchMedia()` checks for the reduced-motion preference and selects an instant scroll when needed.
+
+### Section reveal
+
+The script observes each direct section inside `<main>` with `IntersectionObserver`. When a section enters the viewport, it gets an `is-visible` class and is unobserved so the reveal happens once. CSS transitions its opacity and vertical position. The script skips this behavior when reduced motion is enabled or the browser lacks `IntersectionObserver`, leaving all content visible.
 
 ### Current year
 

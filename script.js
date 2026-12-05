@@ -95,3 +95,29 @@ contactForm.addEventListener("submit", (event) => {
 });
 
 updateBackToTopVisibility();
+
+// Reveal each top-level page section as it enters the viewport.
+// This enhancement is skipped for reduced-motion visitors and older browsers without IntersectionObserver,
+// so the page remains fully visible when the reveal behavior cannot safely run.
+const sectionsToReveal = document.querySelectorAll("main > section");
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (sectionsToReveal.length && "IntersectionObserver" in window && !reducedMotionPreference.matches) {
+  // The root class enables the hidden starting state only after the reveal observer is available.
+  document.documentElement.classList.add("has-scroll-reveal");
+
+  // Observe sections once, then stop observing after each section has entered view.
+  const sectionRevealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px",
+  });
+
+  sectionsToReveal.forEach((section) => sectionRevealObserver.observe(section));
+}

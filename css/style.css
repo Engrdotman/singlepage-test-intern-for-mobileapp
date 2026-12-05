@@ -119,29 +119,12 @@ img {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
   color: var(--navy);
   font-size: 0.94rem;
   font-weight: 750;
   letter-spacing: -0.025em;
   white-space: nowrap;
 }
-
-/* Brand mark: render initials inside a reusable badge in the header and footer. */
-.brand-mark {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  border-radius: 11px;
-  background: var(--navy);
-  color: #ffffff;
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-}
-
-
-
 
 .site-nav {
   display: flex;
@@ -376,6 +359,22 @@ img {
   box-shadow: 0 30px 80px rgba(25, 74, 122, 0.25);
   color: var(--ink);
   transform: rotate(1.1deg);
+  transition: transform 280ms cubic-bezier(0.2, 0.7, 0.25, 1), box-shadow 280ms ease;
+}
+
+/* Mouse and trackpad users get a gentle lift; touch gets press feedback, and reduced motion skips it. */
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    transform: translateY(-8px) rotate(0deg) scale(1.015);
+    box-shadow: 0 38px 90px rgba(25, 74, 122, 0.34);
+  }
+}
+
+@media (hover: none) {
+  .work-card:active {
+    transform: scale(0.985);
+    box-shadow: 0 18px 48px rgba(25, 74, 122, 0.28);
+  }
 }
 
 .work-card-top,
@@ -1062,13 +1061,6 @@ img {
   font-size: 0.8rem;
 }
 
-.footer-brand .brand-mark {
-  width: 30px;
-  height: 30px;
-  background: #194a7a;
-  font-size: 0.65rem;
-}
-
 .footer-content p {
   margin: 0;
   font-size: 0.72rem;
@@ -1362,7 +1354,6 @@ img {
   }
 
   .brand {
-    gap: 8px;
     font-size: 0.86rem;
   }
 
@@ -1405,6 +1396,20 @@ img {
 
 }
 
+/* Scroll reveal: sections fade and rise into place after JavaScript marks them visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-scroll-reveal main > section {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 620ms ease, transform 620ms cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+
+  .has-scroll-reveal main > section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Honor the visitor's system setting by removing smooth scrolling and most transitions. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1418,5 +1423,15 @@ img {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .work-card:hover,
+  .work-card:active {
+    transform: none;
+  }
+
+  .has-scroll-reveal main > section {
+    opacity: 1;
+    transform: none;
   }
 }
