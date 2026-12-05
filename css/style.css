@@ -16,6 +16,8 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -221,14 +223,6 @@ img {
   text-transform: none;
 }
 
-.availability-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #a3b7ca;
-  box-shadow: 0 0 0 4px rgba(163, 183, 202, 0.16);
-}
 
 .hero h1 {
   max-width: 680px;
