@@ -1,2 +1,3 @@
-i will document how i designed the single-page here 
-while i keep the development going on
+# Personal gallery photos
+
+Add gallery photos to this folder. Keep the filename and use the existing gallery markup in `index.html` to display additional images.
